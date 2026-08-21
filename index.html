@@ -1,1 +1,471 @@
-<h1>Test :)</h1>
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>یاسین جاور | Yasin Javar</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @font-face {
+            font-family: 'Vazir';
+            src: url('https://cdn.jsdelivr.net/gh/rastikerdar/vazir-font@v30.1.0/dist/Vazir.woff2') format('woff2');
+        }
+
+        body {
+            font-family: 'Vazir', 'Segoe UI', Tahoma, sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0d0d0d 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+            color: #ffffff;
+        }
+
+        /* بوکه‌های متحرک */
+        .bokeh-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .bokeh {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 107, 53, 0.4) 0%, transparent 70%);
+            animation: float 15s infinite ease-in-out;
+            filter: blur(2px);
+        }
+
+        .bokeh:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            top: 10%;
+            left: 15%;
+            animation-delay: 0s;
+            animation-duration: 18s;
+        }
+
+        .bokeh:nth-child(2) {
+            width: 60px;
+            height: 60px;
+            top: 70%;
+            left: 80%;
+            animation-delay: -5s;
+            animation-duration: 22s;
+        }
+
+        .bokeh:nth-child(3) {
+            width: 100px;
+            height: 100px;
+            top: 40%;
+            left: 60%;
+            animation-delay: -10s;
+            animation-duration: 20s;
+        }
+
+        .bokeh:nth-child(4) {
+            width: 40px;
+            height: 40px;
+            top: 80%;
+            left: 30%;
+            animation-delay: -3s;
+            animation-duration: 16s;
+        }
+
+        .bokeh:nth-child(5) {
+            width: 70px;
+            height: 70px;
+            top: 20%;
+            left: 85%;
+            animation-delay: -8s;
+            animation-duration: 19s;
+        }
+
+        .bokeh:nth-child(6) {
+            width: 50px;
+            height: 50px;
+            top: 60%;
+            left: 10%;
+            animation-delay: -12s;
+            animation-duration: 21s;
+        }
+
+        .bokeh:nth-child(7) {
+            width: 90px;
+            height: 90px;
+            top: 30%;
+            left: 40%;
+            animation-delay: -6s;
+            animation-duration: 17s;
+        }
+
+        .bokeh:nth-child(8) {
+            width: 35px;
+            height: 35px;
+            top: 85%;
+            left: 70%;
+            animation-delay: -15s;
+            animation-duration: 23s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translate(0, 0) scale(1);
+                opacity: 0.3;
+            }
+            25% {
+                transform: translate(30px, -30px) scale(1.1);
+                opacity: 0.5;
+            }
+            50% {
+                transform: translate(-20px, 20px) scale(0.9);
+                opacity: 0.4;
+            }
+            75% {
+                transform: translate(20px, 30px) scale(1.05);
+                opacity: 0.6;
+            }
+        }
+
+        /* کانتینر اصلی */
+        .container {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 2rem;
+            max-width: 800px;
+            width: 90%;
+        }
+
+        /* کارت اصلی با افکت شیشه‌ای */
+        .profile-card {
+            background: rgba(20, 20, 20, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 3rem 2rem;
+            border: 1px solid rgba(255, 107, 53, 0.2);
+            box-shadow: 
+                0 0 60px rgba(255, 107, 53, 0.1),
+                inset 0 0 60px rgba(255, 107, 53, 0.05);
+            animation: slideUp 1s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                45deg,
+                transparent,
+                rgba(255, 107, 53, 0.03),
+                transparent
+            );
+            animation: shimmer 6s infinite linear;
+        }
+
+        @keyframes shimmer {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* آواتار حرفه‌ای */
+        .avatar {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 1.5rem;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 3rem;
+            font-weight: bold;
+            color: #ffffff;
+            box-shadow: 
+                0 10px 40px rgba(255, 107, 53, 0.4),
+                0 0 60px rgba(255, 107, 53, 0.2);
+            position: relative;
+            z-index: 1;
+            animation: pulse 3s infinite ease-in-out;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 
+                    0 10px 40px rgba(255, 107, 53, 0.4),
+                    0 0 60px rgba(255, 107, 53, 0.2);
+            }
+            50% {
+                box-shadow: 
+                    0 15px 50px rgba(255, 107, 53, 0.6),
+                    0 0 80px rgba(255, 107, 53, 0.3);
+            }
+        }
+
+        /* نام */
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #ffffff 0%, #ff6b35 50%, #f7931e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 900;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 0 30px rgba(255, 107, 53, 0.3);
+        }
+
+        /* عنوان شغلی */
+        .title {
+            font-size: 1.1rem;
+            color: #ff6b35;
+            margin-bottom: 2rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* اطلاعات ریپازیتوری */
+        .repo-info {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .repo-item {
+            background: rgba(255, 107, 53, 0.1);
+            padding: 0.8rem 1.5rem;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 107, 53, 0.3);
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+
+        .repo-item:hover {
+            background: rgba(255, 107, 53, 0.2);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.3);
+        }
+
+        .repo-label {
+            font-size: 0.8rem;
+            color: #ff9f6b;
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+
+        .repo-value {
+            font-size: 1rem;
+            color: #ffffff;
+            font-weight: 600;
+            font-family: 'Courier New', monospace;
+        }
+
+        /* لینک‌ها */
+        .links {
+            margin-top: 2.5rem;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+
+        .link-btn {
+            padding: 0.8rem 2rem;
+            border-radius: 25px;
+            text-decoration: none;
+            color: #ffffff;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid rgba(255, 107, 53, 0.5);
+            background: rgba(255, 107, 53, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .link-btn:hover {
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+            border-color: transparent;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.4);
+        }
+
+        /* فوتر */
+        .footer {
+            margin-top: 3rem;
+            font-size: 0.85rem;
+            color: #ff9f6b;
+            opacity: 0.7;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ریسپانسیو */
+        @media (max-width: 768px) {
+            .profile-card {
+                padding: 2rem 1.5rem;
+                border-radius: 20px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .title {
+                font-size: 1rem;
+            }
+
+            .avatar {
+                width: 100px;
+                height: 100px;
+                font-size: 2.5rem;
+            }
+
+            .repo-info {
+                gap: 1rem;
+            }
+
+            .repo-item {
+                padding: 0.6rem 1rem;
+            }
+
+            .links {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .link-btn {
+                width: 100%;
+                max-width: 250px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 1rem;
+                width: 95%;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .title {
+                font-size: 0.9rem;
+            }
+
+            .avatar {
+                width: 80px;
+                height: 80px;
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- بوکه‌های متحرک -->
+    <div class="bokeh-container">
+        <div class="bokeh"></div>
+        <div class="bokeh"></div>
+        <div class="bokeh"></div>
+        <div class="bokeh"></div>
+        <div class="bokeh"></div>
+        <div class="bokeh"></div>
+        <div class="bokeh"></div>
+        <div class="bokeh"></div>
+    </div>
+
+    <!-- کانتینر اصلی -->
+    <div class="container">
+        <div class="profile-card">
+            <!-- آواتار -->
+            <div class="avatar">ی</div>
+
+            <!-- نام -->
+            <h1>یاسین جاور</h1>
+
+            <!-- عنوان -->
+            <p class="title">توسعه‌دهنده وب | برنامه‌نویس</p>
+
+            <!-- اطلاعات ریپازیتوری -->
+            <div class="repo-info">
+                <div class="repo-item">
+                    <span class="repo-label">شاخه فعلی</span>
+                    <span class="repo-value">qwen-code-3679f015-1fc9-4ce7-a871-26edf39d7ad7</span>
+                </div>
+                <div class="repo-item">
+                    <span class="repo-label">آخرین کامیت</span>
+                    <span class="repo-value">3145df6</span>
+                </div>
+            </div>
+
+            <!-- لینک‌ها -->
+            <div class="links">
+                <a href="https://github.com/yasinjavar" class="link-btn" target="_blank">گیت‌هاب</a>
+                <a href="mailto:contact@yasinjavar.ir" class="link-btn">تماس با من</a>
+            </div>
+
+            <!-- فوتر -->
+            <div class="footer">
+                © ۲۰۲۵ یاسین جاور - تمامی حقوق محفوظ است
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // انیمیشن اضافی برای تعامل با موس
+        document.addEventListener('mousemove', (e) => {
+            const bokehs = document.querySelectorAll('.bokeh');
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+
+            bokehs.forEach((bokeh, index) => {
+                const speed = (index + 1) * 20;
+                const xOffset = (x - 0.5) * speed;
+                const yOffset = (y - 0.5) * speed;
+                bokeh.style.transform = `translate(${xOffset}px, ${yOffset}px)`;
+            });
+        });
+    </script>
+</body>
+</html>
